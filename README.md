@@ -2,7 +2,7 @@
 
 A small file that tells AI assistants which links answer your customers' questions, with standard parameters for each type of business.
 
-> **Status: early prototype.** There is a working reader and a first benchmark on mock websites. It has not been tested with real AI assistants or real companies.
+> **Status: early prototype.** A first benchmark has been run on mock websites, but the code is not in this repo yet. It has not been tested with real AI assistants or real companies.
 
 ## Why
 
@@ -38,7 +38,7 @@ The company chooses one for each question.
 | `link` | The site has a URL for the answer | The answer, plus a link to check it |
 | `guide` | There is no direct URL, or you want customers to use your website | A start page and short steps |
 
-**Guides are planned, but the code doesn't support them yet.**
+**Guides are planned, but not supported yet.**
 
 With `guide`, the AI must say that the answer is on the website, and must never guess it.
 
@@ -51,11 +51,7 @@ With `guide`, the AI must say that the answer is on the website, and must never 
 
 ## Try it
 
-```
-npm install
-npm test
-npm run bench
-```
+Coming soon. The reader and the benchmark are not published yet.
 
 ## First results
 
@@ -72,6 +68,7 @@ Average for one question to one site, over five types of company:
 
 Read these with care:
 
+- **You can't reproduce them yet,** because the benchmark code is not published.
 - **It measures cost, not whether an AI understands the file.** It uses mock websites and a script that never makes a mistake, so every method was 100% correct.
 - **The 74-token result is not a fair win for the format.** Most of that saving comes from the website sending plain text instead of a full page, which would help the other formats too.
 - With normal pages, asklinks used 23% fewer tokens than the closest competitor. That is **below our 30% target**.
@@ -92,11 +89,10 @@ Read these with care:
 
 - [x] First format, reader and safety checks
 - [x] Cost benchmark on 50 mock websites, five types of company
+- [ ] Publish the reader and benchmark code
 - [ ] Test plain-text answers with every format, for a fair comparison
 - [ ] Add guides
 - [ ] Test accuracy with a real AI, starting with 20 courier questions
 - [ ] Compare with Schema.org Actions and WebMCP
 - [ ] Add home services and test more AI assistants
 - [ ] Try it with a real company
-
-See [the full idea, competitors and test plan](ai-links-idea-and-test-plan.md).
